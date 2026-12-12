@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Kirito's — teknologi pilihan untuk hidup yang lebih praktis. Smartphone, audio, wearable, dan aksesori dengan desain yang tahan waktu.">
+<title>Kirito's — Technology, considered.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="sr-only" href="#shop">Langsung ke katalog produk</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- Login modal -->
+<div class="modal login-modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="modal-box login-box">
+    <div class="modal-bar"><button class="modal-close" id="closeLogin" type="button" aria-label="Tutup login">×</button></div>
+    <div class="modal-scroll login-scroll">
+      <div class="mono">Account / Sign in</div>
+      <h2 id="loginTitle">Welcome back.</h2>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" autocomplete="email" placeholder="nama@email.com" required>
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Minimal 6 karakter" minlength="6" required>
+        </div>
+        <button class="wide" type="submit">LOGIN ↗</button>
+      </form>
+      <p class="login-note">Belum punya akun? <a href="mailto:hello@kiritos.store?subject=Daftar%20akun%20Kirito's">Hubungi kami</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="topline">
+  <span class="topline-full">Complimentary delivery for orders over Rp 2.500.000 — Jakarta, Bali &amp; nationwide</span>
+  <span class="topline-short">Free delivery over Rp 2.500.000</span>
+</div>
+
+<header class="site-header" id="siteHeader">
+<div class="wrap nav">
+  <a class="brand" href="#top" aria-label="Kirito's, kembali ke atas">kirito<span>'s</span>.</a>
+
+  <nav class="navlinks" id="navlinks" aria-label="Navigasi utama">
+    <div class="nav-panel-head">
+      <span class="brand">kirito<span>'s</span>.</span>
+      <button class="close" id="closeMenu" aria-label="Tutup menu">×</button>
+    </div>
+    <a href="#shop">Shop all</a>
+    <a href="#featured">Selected piece</a>
+    <a href="#about">Our standard</a>
+    <button class="nav-panel-search" id="menuSearch" type="button">SEARCH PRODUCTS ↗</button>
+  </nav>
+
+  <div class="navright">
+    <button class="iconbtn search-btn" id="searchJump" aria-label="Cari produk">SEARCH ↗</button>
+    <button class="cartbtn" id="openCart" aria-label="Buka keranjang">BAG <span class="count" id="cartCount">0</span></button>
+    <button class="iconbtn menu-toggle" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="navlinks">☰</button>
+    <button class="iconbtn login-btn" id="loginBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="navlinks">👤 Login</button>
+  </div>
+</div>
+</header>
+<div class="menu-backdrop" id="menuBackdrop"></div>
+
+<main>
+  <section class="wrap hero">
+    <div class="hero-copy-wrap">
+      <div class="eyebrow mono"><i class="dot"></i> Curated technology / 2026</div>
+      <h1>Good tech.<br><em>Better living.</em></h1>
+      <p class="hero-copy">Teknologi pilihan untuk hidup yang lebih praktis. Kami mengutamakan desain, kualitas, dan pengalaman — bukan sekadar spesifikasi.</p>
+      <a class="cta" href="#shop">EXPLORE THE COLLECTION <b>↗</b></a>
+    </div>
+    <div class="hero-visual" id="heroVisual">
+      <div class="hero-product-parallax" id="heroParallax">
+        <img class="hero-product" src="vivox200.png" alt="Vivo X200 — smartphone pilihan Kirito's" width="640" height="640" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero-sticker">DESIGNED<br>TO BE<br>USEFUL ✳</div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">LESS NOISE, MORE FUNCTION <span>✳</span> THOUGHTFUL TECHNOLOGY <span>✳</span> EVERYDAY OBJECTS, REFINED <span>✳</span> LESS NOISE, MORE FUNCTION <span>✳</span> THOUGHTFUL TECHNOLOGY <span>✳</span> EVERYDAY OBJECTS, REFINED <span>✳</span></div>
+  </div>
+
+  <section class="wrap section" id="shop">
+    <div class="section-head reveal">
+      <div>
+        <div class="mono">01 / The collection</div>
+        <h2>Find your next<br>everyday essential.</h2>
+      </div>
+      <p>Produk pilihan dengan fungsi yang jelas, desain yang tahan waktu, dan detail yang diperhatikan.</p>
+    </div>
+
+    <div class="filters reveal" id="filters">
+      <button class="filter active" data-cat="All" type="button">All items</button>
+      <button class="filter" data-cat="Smartphone" type="button">Smartphone</button>
+      <button class="filter" data-cat="Audio" type="button">Audio</button>
+      <button class="filter" data-cat="Wearable" type="button">Wearable</button>
+      <button class="filter" data-cat="Accessories" type="button">Accessories</button>
+      <button class="filter" data-cat="Saved" type="button">Saved <span class="n" id="savedCount"></span></button>
+      <input class="search" id="search" type="search" placeholder="Search products ↗" aria-label="Cari produk">
+      <select class="sort" id="sort" aria-label="Urutkan produk">
+        <option value="featured">Featured</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+
+    <div class="result-meta" id="resultMeta" aria-live="polite"></div>
+    <div class="grid" id="productGrid"></div>
+  </section>
+
+  <section class="feature" id="featured">
+    <div class="wrap feature-inner">
+      <div class="feature-art">
+        <img src="iqooneo10.png" alt="Headphone premium" loading="lazy">
+      </div>
+      <div class="feature-copy">
+        <div class="mono">02 / The considered choice</div>
+        <h2>Sound that<br>stays with you.</h2>
+        <p>Temukan audio gear yang dirancang untuk menemani fokus, perjalanan, dan waktu istirahat. Detail yang tepat membuat perbedaan.</p>
+        <a href="#shop" class="cta">DISCOVER AUDIO <b>↗</b></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap info-strip" id="about">
+    <div class="info"><strong>Curated, not crowded.</strong><span>Produk dipilih berdasarkan fungsi dan kualitas.</span></div>
+    <div class="info"><strong>Secure, simple checkout.</strong><span>Pembayaran melalui QRIS dan transfer bank.</span></div>
+    <div class="info"><strong>Here when you need us.</strong><span>Tim kami siap membantu sebelum dan sesudah pembelian.</span></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="#top">kirito<span>'s</span>.</a>
+        <p>Thoughtful technology for everyday life. Pilihan yang tepat, tanpa hal yang berlebihan.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="#shop">All items</a><br>
+          <a href="#shop">Smartphone</a><br>
+          <a href="#shop">Audio</a><br>
+          <a href="#shop">Accessories</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="mailto:hello@kiritos.store">Contact</a><br>
+          <button type="button" id="footerWhatsApp">Chat admin</button><br>
+          <a href="#about">Shipping</a><br>
+          <a href="#about">Payment</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#about">Our standard</a><br>
+          <a href="#featured">Selected piece</a><br>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 Kirito's. All rights reserved.</span>
+      <span>Made for everyday.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart drawer -->
+<div class="overlay" id="cartOverlay">
+  <aside class="drawer" role="dialog" aria-modal="true" aria-label="Keranjang belanja">
+    <div class="drawer-head">
+      <span class="mono">Your bag / <span id="bagCount">0</span> items</span>
+      <button class="close" id="closeCart" aria-label="Tutup keranjang">×</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="cart-bottom">
+      <div class="ship" id="shipBar" hidden>
+        <p id="shipText"></p>
+        <div class="ship-track"><i id="shipFill"></i></div>
+      </div>
+      <div class="total"><span>Subtotal</span><strong id="subtotal">Rp 0</strong></div>
+      <button class="wide" id="checkoutBtn">CONTINUE TO CHECKOUT ↗</button>
+      <p class="drawer-note">Ongkos kirim dan konfirmasi pesanan akan dibahas setelah checkout.</p>
+    </div>
+  </aside>
+</div>
+
+<!-- Product detail modal -->
+<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-label="Detail produk">
+  <div class="modal-box">
+    <div class="modal-bar">
+      <div class="modal-nav">
+        <button type="button" id="prevProduct" aria-label="Produk sebelumnya">←</button>
+        <button type="button" id="nextProduct" aria-label="Produk berikutnya">→</button>
+        <span class="mono" id="productCounter" aria-live="polite"></span>
+      </div>
+      <button class="modal-close" id="closeProduct" aria-label="Tutup detail produk">×</button>
+    </div>
+    <div class="modal-scroll"><div id="productDetail"></div></div>
+  </div>
+</div>
+
+<!-- Checkout modal -->
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout">
+  <div class="modal-box">
+    <div class="modal-bar"><button class="modal-close" id="closeCheckout" aria-label="Tutup checkout">×</button></div>
+    <div class="modal-scroll">
+      <div id="checkoutContent" class="checkout">
+        <div class="mono">03 / Checkout</div>
+        <h2>Almost yours.</h2>
+        <div class="checkout-grid">
+          <div>
+            <div class="field"><label for="custName">Nama lengkap</label><input id="custName" placeholder="Nama penerima" autocomplete="name"></div>
+            <div class="field"><label for="custPhone">Nomor WhatsApp</label><input id="custPhone" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx" autocomplete="tel"></div>
+            <div class="field"><label for="custAddress">Alamat lengkap</label><textarea id="custAddress" rows="3" placeholder="Jalan, kota, kode pos" autocomplete="street-address"></textarea></div>
+            <div class="field"><label for="custNote">Catatan (opsional)</label><input id="custNote" placeholder="Catatan pesanan"></div>
+          </div>
+          <div>
+            <div class="mono">Payment method</div>
+            <label class="pay-option"><input type="radio" name="pay" value="QRIS" checked> QRIS</label>
+            <label class="pay-option"><input type="radio" name="pay" value="Transfer bank"> Transfer bank</label>
+            <div class="pay-info" id="payInfo">QRIS dipilih. Setelah pesanan dibuat, admin akan mengirimkan kode QRIS dan total pembayaran melalui WhatsApp.</div>
+            <div class="order-summary">
+              <div class="mono" style="margin-bottom:6px">Order summary</div>
+              <div id="checkoutItems"></div>
+              <div class="total"><span>Total sementara</span><strong id="checkoutTotal">Rp 0</strong></div>
+            </div>
+            <button class="wide" id="placeOrder">PLACE ORDER ↗</button>
+          </div>
+        </div>
+      </div>
+      <div id="successContent" class="success" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="Kembali ke atas">↑</button>
+
+<script>
+const products=[
+  {id:1,name:"Iqoo Neo 12",cat:"Smartphone",price:12999000,tag:"New arrival",desc:"Smartphone flagship dengan layar AMOLED yang vivid, kamera serbaguna, dan performa responsif untuk kebutuhan harian.",img:"iqooneo12.png",color:"Graphite"},
+  {id:2,name:"Iqoo Neo 13",cat:"Smartphone",price:2899000,tag:"Bestseller",desc:"Smartphone dengan desain modern, kamera canggih, dan baterai tahan lama.",img:"iqooneo13.png",color:"Matte Black"},
+  {id:3,name:"Iqoo Neo 15R",cat:"Smartphone",price:3499000,tag:"Editor's pick",desc:"Smartphone dengan tampilan bersih, pemantauan aktivitas, dan notifikasi praktis dalam satu perangkat.",img:"iqooneo15r.png",color:"Silver"},
+  {id:4,name:"Iqoo Neo 15",cat:"Smartphone",price:899000,tag:"",desc:"Smartphone portabel ringkas dengan suara jernih untuk menemani ruang kerja atau perjalanan.",img:"iqooneo15.png",color:"Stone"},
+  {id:5,name:"Vivo X200",cat:"Smartphone",price:1599000,tag:"Popular",desc:"Smartphone dengan desain modern, kamera canggih, dan baterai tahan lama.",img:"vivox200.png",color:"White"},
+  {id:6,name:"Vivo X Fold 5",cat:"Smartphone",price:599000,tag:"",desc:"Smartphone dengan layar lipat dan performa canggih untuk kebutuhan produktivitas.",img:"vivoxfold5.png",color:"Graphite"},
+  {id:7,name:"Tab Air 11",cat:"Smartphone",price:6799000,tag:"Just landed",desc:"Tablet serbaguna untuk membaca, mencatat, dan menikmati konten dengan layar luas.",img:"iqooneo10.png",color:"Silver"},
+  {id:8,name:"Desk Dock",cat:"Accessories",price:429000,tag:"",desc:"Dock meja minimal untuk menjaga perangkat tetap rapi dan mudah dijangkau.",img:"https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=700&q=85",color:"Aluminium"}
+];
+
+const FREE_SHIP=2500000;
+const MAX_QTY=10;
+const money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function load(key,fallback){
+  try{const v=JSON.parse(localStorage.getItem(key));return v==null?fallback:v}catch(e){return fallback}
+}
+function store(key,val){
+  try{localStorage.setItem(key,JSON.stringify(val))}catch(e){}
+}
+
+let cart=load('kiritos-cart',[]);
+if(!Array.isArray(cart))cart=[];
+let saved=load('kiritos-saved',[]);
+if(!Array.isArray(saved))saved=[];
+let category='All',query='',sortBy='featured',currentList=products.slice();
+let currentId=null,detailQty=1;
+
+const grid=$('productGrid');
+const body=document.body;
+const drawerOverlay=$('cartOverlay');
+const productModal=$('productModal');
+const checkoutModal=$('checkoutModal');
+const navlinks=$('navlinks');
+const menuBackdrop=$('menuBackdrop');
+const menuBtn=$('menuBtn');
+const cartBtn=$('openCart');
+
+/* --- layers: scroll lock + focus management --- */
+let lastFocus=null;
+function anyLayerOpen(){
+  return drawerOverlay.classList.contains('show')||
+    productModal.classList.contains('show')||
+    checkoutModal.classList.contains('show')||
+    navlinks.classList.contains('open');
+}
+function syncLock(){body.classList.toggle('lock',anyLayerOpen())}
+function rememberFocus(){if(!lastFocus)lastFocus=document.activeElement}
+function restoreFocus(){
+  if(anyLayerOpen()||!lastFocus)return;
+  try{lastFocus.focus({preventScroll:true})}catch(e){}
+  lastFocus=null;
+}
+function activeLayer(){
+  if(checkoutModal.classList.contains('show'))return checkoutModal.querySelector('.modal-box');
+  if(productModal.classList.contains('show'))return productModal.querySelector('.modal-box');
+  if(drawerOverlay.classList.contains('show'))return drawerOverlay.querySelector('.drawer');
+  if(navlinks.classList.contains('open')&&window.matchMedia('(max-width:900px)').matches)return navlinks;
+  return null;
+}
+
+/* --- toast --- */
+const toastBox=$('toasts');
+function toast(msg,opts={}){
+  const el=document.createElement('div');
+  el.className='toast';
+  const span=document.createElement('span');
+  span.textContent=msg;
+  el.appendChild(span);
+  let timer;
+  const dismiss=()=>{clearTimeout(timer);el.classList.remove('in');setTimeout(()=>el.remove(),260)};
+  if(opts.action){
+    const b=document.createElement('button');
+    b.type='button';
+    b.textContent=opts.action;
+    b.onclick=()=>{dismiss();if(opts.onAction)opts.onAction()};
+    el.appendChild(b);
+  }
+  while(toastBox.children.length>=3)toastBox.firstElementChild.remove();
+  toastBox.appendChild(el);
+  requestAnimationFrame(()=>el.classList.add('in'));
+  timer=setTimeout(dismiss,opts.duration||3200);
+  el.addEventListener('pointerenter',()=>clearTimeout(timer));
+  el.addEventListener('pointerleave',()=>{timer=setTimeout(dismiss,1800)});
+}
+
+/* --- clipboard --- */
+function legacyCopy(text){
+  const ta=document.createElement('textarea');
+  ta.value=text;
+  ta.setAttribute('readonly','');
+  ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok=false;
+  try{ok=document.execCommand('copy')}catch(e){}
+  ta.remove();
+  return ok;
+}
+function copyText(text){
+  if(navigator.clipboard&&window.isSecureContext){
+    return navigator.clipboard.writeText(text).then(()=>true,()=>legacyCopy(text));
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+
+/* --- saved (wishlist) --- */
+const isSaved=id=>saved.includes(id);
+function syncSaved(){
+  document.querySelectorAll('[data-save]').forEach(b=>{
+    const on=isSaved(Number(b.dataset.save));
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',on);
+    if(b.classList.contains('save-btn'))b.textContent=on?'SAVED ✓':'SAVE ♡';
+  });
+  $('savedCount').textContent=saved.length||'';
+}
+function toggleSave(id){
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  const on=!isSaved(id);
+  saved=on?[...saved,id]:saved.filter(x=>x!==id);
+  store('kiritos-saved',saved);
+  syncSaved();
+  document.querySelectorAll('[data-save="'+id+'"]').forEach(b=>{
+    if(!on)return;
+    b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+  });
+  toast(on?`${p.name} disimpan`:`${p.name} dihapus dari Saved`);
+  if(!on&&category==='Saved')renderProducts();
+}
+
+/* --- catalog --- */
+function productCard(p){
+  return `<article class="product reveal" data-id="${p.id}" tabindex="0" role="button" aria-label="Lihat detail ${p.name}">
+    <div class="product-image" onclick="showProduct(${p.id})">
+      ${p.tag?`<span class="tag">${p.tag}</span>`:''}
+      <button class="heart" type="button" data-save="${p.id}" aria-pressed="false" aria-label="Simpan ${p.name}" onclick="event.stopPropagation();toggleSave(${p.id})"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button>
+      <img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async">
+      <button class="quick" type="button" onclick="event.stopPropagation();addToCart(${p.id},1,this)" aria-label="Tambahkan ${p.name} ke keranjang">ADD TO BAG +</button>
+    </div>
+    <div class="product-meta">
+      <div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-type">${p.cat} / ${p.color}</div>
+      </div>
+      <div class="price">${money(p.price)}</div>
+    </div>
+    <div class="product-foot"><span>Kirito's selection</span><span>↗</span></div>
+  </article>`;
+}
+
+function visibleProducts(){
+  const q=query.trim().toLowerCase();
+  const list=products.filter(p=>
+    (category==='Saved'?isSaved(p.id):(category==='All'||p.cat===category))&&
+    (!q||(p.name+' '+p.cat+' '+p.color).toLowerCase().includes(q)));
+  if(sortBy==='low')list.sort((a,b)=>a.price-b.price);
+  else if(sortBy==='high')list.sort((a,b)=>b.price-a.price);
+  else if(sortBy==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'id',{numeric:true}));
+  return list;
+}
+function emptyState(){
+  if(category==='Saved'&&!saved.length&&!query.trim()){
+    return '<p class="empty-note">Belum ada produk tersimpan. Tekan ikon hati pada produk untuk menyimpannya di sini.</p>';
+  }
+  return '<p class="empty-note">Produk tidak ditemukan. Coba kata kunci lain atau <button type="button" class="linkbtn" data-reset>reset filter</button>.</p>';
+}
+function renderProducts(){
+  const list=visibleProducts();
+  currentList=list;
+  const filtered=category!=='All'||query.trim()!=='';
+  grid.innerHTML=list.length?list.map(productCard).join(''):emptyState();
+  $('resultMeta').innerHTML=`<span>Menampilkan ${list.length} dari ${products.length} produk</span>`+
+    (filtered?'<button type="button" class="linkbtn" data-reset>Reset filter</button>':'');
+  syncSaved();
+  observeReveal();
+}
+function resetFilters(){
+  category='All';query='';
+  $('search').value='';
+  document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x.dataset.cat==='All'));
+  renderProducts();
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-reset]'))resetFilters()});
+
+$('filters').addEventListener('click',e=>{
+  const b=e.target.closest('.filter');
+  if(!b)return;
+  document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  category=b.dataset.cat;
+  renderProducts();
+});
+let searchTimer;
+$('search').addEventListener('input',e=>{
+  clearTimeout(searchTimer);
+  const v=e.target.value;
+  searchTimer=setTimeout(()=>{query=v;renderProducts()},120);
+});
+$('sort').addEventListener('change',e=>{
+  sortBy=e.target.value;
+  renderProducts();
+});
+
+/* --- cart --- */
+function saveCart(){
+  store('kiritos-cart',cart);
+  renderCart();
+}
+function bump(){
+  cartBtn.classList.remove('bump');
+  void cartBtn.offsetWidth;
+  cartBtn.classList.add('bump');
+}
+function flyToBag(img){
+  if(!img||reduceMotion||!img.animate){bump();return}
+  const a=img.getBoundingClientRect(),b=cartBtn.getBoundingClientRect();
+  if(!a.width||!b.width){bump();return}
+  const clone=img.cloneNode();
+  Object.assign(clone.style,{
+    position:'fixed',left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',
+    margin:'0',zIndex:'125',pointerEvents:'none',objectFit:'contain',transformOrigin:'center'
+  });
+  document.body.appendChild(clone);
+  const dx=b.left+b.width/2-(a.left+a.width/2);
+  const dy=b.top+b.height/2-(a.top+a.height/2);
+  const anim=clone.animate([
+    {transform:'translate(0,0) scale(1)',opacity:1},
+    {transform:`translate(${dx*.55}px,${dy*.55-36}px) scale(.45)`,opacity:.95,offset:.55},
+    {transform:`translate(${dx}px,${dy}px) scale(.08)`,opacity:.25}
+  ],{duration:700,easing:'cubic-bezier(.45,0,.7,.4)'});
+  anim.onfinish=()=>{clone.remove();bump()};
+  anim.oncancel=()=>clone.remove();
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  const modal=$('loginModal'),openBtn=$('loginBtn'),closeBtn=$('closeLogin'),form=$('loginForm');
+  let loginLastFocus=null;
+  function openLogin(){
+    loginLastFocus=document.activeElement;
+    modal.classList.add('show');
+    document.body.classList.add('lock');
+    closeBtn.focus({preventScroll:true});
+  }
+  function closeLogin(){
+    modal.classList.remove('show');
+    document.body.classList.remove('lock');
+    if(loginLastFocus)loginLastFocus.focus({preventScroll:true});
+  }
+  openBtn.addEventListener('click',openLogin);
+  closeBtn.addEventListener('click',closeLogin);
+  modal.addEventListener('click',e=>{if(e.target===modal)closeLogin()});
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!form.checkValidity()){form.reportValidity();return}
+    const email=$('loginEmail').value.trim();
+    openBtn.textContent='👤 '+email.split('@')[0];
+    closeLogin();
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&modal.classList.contains('show')){e.stopImmediatePropagation();closeLogin()}
+  },true);
+});
+
+function addToCart(id,qty=1,src){
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  const item=cart.find(x=>x.id===id);
+  const have=item?item.qty:0;
+  if(have>=MAX_QTY){toast(`Maksimal ${MAX_QTY} unit per produk`);return}
+  const add=Math.min(qty,MAX_QTY-have);
+  if(item)item.qty+=add;else cart.push({id,qty:add});
+  saveCart();
+  const scope=src&&src.closest?src.closest('.product,.detail'):null;
+  flyToBag(scope?scope.querySelector('img'):null);
+  if(src&&src.classList&&src.classList.contains('quick')){
+    src.classList.add('done');
+    src.textContent='ADDED ✓';
+    setTimeout(()=>{src.classList.remove('done');src.textContent='ADD TO BAG +'},1300);
+  }
+  toast(add<qty?`${p.name} ditambahkan (maksimal ${MAX_QTY} unit)`:`${p.name} masuk ke keranjang`,{action:'Lihat',onAction:openCart});
+}
+function changeQty(id,delta){
+  const item=cart.find(x=>x.id===id);
+  if(!item)return;
+  const next=item.qty+delta;
+  if(next<=0){removeItem(id);return}
+  if(next>MAX_QTY){toast(`Maksimal ${MAX_QTY} unit per produk`);return}
+  item.qty=next;
+  saveCart();
+}
+function removeItem(id){
+  const idx=cart.findIndex(x=>x.id===id);
+  if(idx<0)return;
+  const gone=cart.splice(idx,1)[0];
+  saveCart();
+  const p=products.find(z=>z.id===id);
+  toast(`${p?p.name:'Produk'} dihapus`,{
+    action:'Urungkan',
+    onAction:()=>{
+      if(cart.some(x=>x.id===gone.id))return;
+      cart.splice(Math.min(idx,cart.length),0,gone);
+      saveCart();
+    }
+  });
+}
+function cartTotal(){
+  return cart.reduce((sum,x)=>{
+    const p=products.find(z=>z.id===x.id);
+    return p?sum+p.price*x.qty:sum;
+  },0);
+}
+function renderCart(){
+  const valid=cart.filter(x=>products.some(p=>p.id===x.id));
+  const count=valid.reduce((s,x)=>s+x.qty,0);
+  const total=cartTotal();
+  $('cartCount').textContent=count;
+  $('bagCount').textContent=count;
+  $('subtotal').textContent=money(total);
+  $('cartItems').innerHTML=valid.length
+    ? valid.map(x=>{
+        const p=products.find(z=>z.id===x.id);
+        return `<div class="cart-item">
+          <div class="cart-thumb"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
+          <div>
+            <strong>${p.name}</strong>
+            <small>${money(p.price)}</small>
+            <div class="qty">
+              <button type="button" data-act="dec" data-id="${p.id}" aria-label="Kurangi jumlah ${p.name}">−</button>
+              <span aria-live="polite">${x.qty}</span>
+              <button type="button" data-act="inc" data-id="${p.id}" aria-label="Tambah jumlah ${p.name}">+</button>
+            </div>
+          </div>
+          <button class="remove" type="button" data-act="rm" data-id="${p.id}" aria-label="Hapus ${p.name}">REMOVE</button>
+        </div>`;
+      }).join('')
+    : '<div class="empty">Your bag is currently empty.<br>Temukan sesuatu yang kamu suka.</div>';
+
+  const ship=$('shipBar');
+  ship.hidden=!valid.length;
+  const left=FREE_SHIP-total;
+  $('shipText').textContent=left>0
+    ? `Tambah ${money(left)} lagi untuk gratis ongkir`
+    : 'Pesananmu sudah memenuhi gratis ongkir';
+  $('shipFill').style.transform=`scaleX(${Math.min(1,total/FREE_SHIP)})`;
+  ship.classList.toggle('done',left<=0);
+
+  const btn=$('checkoutBtn');
+  btn.disabled=!valid.length;
+  btn.style.opacity=valid.length?1:.4;
+}
+$('cartItems').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');
+  if(!b)return;
+  const id=Number(b.dataset.id),act=b.dataset.act;
+  if(act==='inc')changeQty(id,1);
+  else if(act==='dec')changeQty(id,-1);
+  else removeItem(id);
+  // keep keyboard focus where it was after the list re-renders
+  const again=$('cartItems').querySelector(`[data-act="${act}"][data-id="${id}"]`)
+    ||$('cartItems').querySelector('[data-act]')
+    ||$('closeCart');
+  if(again)again.focus({preventScroll:true});
+});
+
+function openCart(){
+  closeMenu();
+  rememberFocus();
+  drawerOverlay.classList.add('show');
+  syncLock();
+  $('closeCart').focus({preventScroll:true});
+}
+function closeCart(){
+  drawerOverlay.classList.remove('show');
+  syncLock();
+  restoreFocus();
+}
+cartBtn.onclick=openCart;
+$('closeCart').onclick=closeCart;
+drawerOverlay.addEventListener('click',e=>{
+  if(e.target===drawerOverlay)closeCart();
+});
+
+/* --- product detail --- */
+function setHash(h){
+  try{
+    if(h)history.replaceState(null,'',h);
+    else if(/^#produk-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);
+  }catch(e){}
+}
+function showProduct(id,dir=0){
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  const opening=!productModal.classList.contains('show');
+  currentId=id;
+  detailQty=1;
+  const list=currentList.some(x=>x.id===id)?currentList:products;
+  const idx=list.findIndex(x=>x.id===id);
+  $('productCounter').textContent=`${idx+1} / ${list.length}`;
+  $('prevProduct').disabled=$('nextProduct').disabled=list.length<2;
+
+  const box=$('productDetail');
+  box.style.setProperty('--swap-x',(dir*18)+'px');
+  box.innerHTML=`
+    <div class="detail${dir?' swap':''}">
+      <div class="detail-image"><img src="${p.img}" alt="${p.name}"></div>
+      <div>
+        <div class="mono">${p.cat} / ${p.color}</div>
+        <h3>${p.name}</h3>
+        <div class="price">${money(p.price)}</div>
+        <p>${p.desc}</p>
+        <p class="mono">IN STOCK · KIRITO'S SELECTION</p>
+        <div class="buy-row">
+          <div class="qty qty-lg">
+            <button type="button" data-q="-1" aria-label="Kurangi jumlah">−</button>
+            <span id="detailQty" aria-live="polite">1</span>
+            <button type="button" data-q="1" aria-label="Tambah jumlah">+</button>
+          </div>
+          <button class="wide" id="detailAdd" type="button">ADD TO BAG +</button>
+        </div>
+        <div class="ghost-row">
+          <button class="ghost save-btn" type="button" data-save="${p.id}" aria-pressed="false"></button>
+          <button class="ghost" type="button" id="shareBtn">SHARE</button>
+        </div>
+      </div>
+    </div>`;
+
+  const qtyEl=$('detailQty'),addBtn=$('detailAdd');
+  const paint=()=>{
+    qtyEl.textContent=detailQty;
+    addBtn.textContent=detailQty>1?`ADD ${detailQty} TO BAG +`:'ADD TO BAG +';
+  };
+  box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{
+    const n=detailQty+Number(b.dataset.q);
+    if(n<1)return;
+    if(n>MAX_QTY){toast(`Maksimal ${MAX_QTY} unit per produk`);return}
+    detailQty=n;paint();
+  });
+  addBtn.onclick=()=>{addToCart(p.id,detailQty,addBtn);closeProduct()};
+  $('shareBtn').onclick=shareProduct;
+  box.querySelector('.save-btn').onclick=()=>toggleSave(p.id);
+  syncSaved();
+
+  if(opening){
+    rememberFocus();
+    productModal.classList.add('show');
+    $('closeProduct').focus({preventScroll:true});
+  }
+  productModal.querySelector('.modal-scroll').scrollTop=0;
+  syncLock();
+  setHash('#produk-'+id);
+}
+function stepProduct(d){
+  const list=currentList.some(x=>x.id===currentId)?currentList:products;
+  if(list.length<2)return;
+  const i=list.findIndex(x=>x.id===currentId);
+  showProduct(list[(i+d+list.length)%list.length].id,d);
+}
+async function shareProduct(){
+  const p=products.find(x=>x.id===currentId);
+  if(!p)return;
+  const url=location.href.split('#')[0]+'#produk-'+p.id;
+  if(navigator.share){
+    try{await navigator.share({title:p.name+" — Kirito's",url});return}
+    catch(e){if(e&&e.name==='AbortError')return}
+  }
+  const ok=await copyText(url);
+  toast(ok?'Tautan produk disalin':'Tautan tidak bisa disalin otomatis');
+}
+function closeProduct(){
+  productModal.classList.remove('show');
+  setHash('');
+  syncLock();
+  restoreFocus();
+}
+$('closeProduct').onclick=closeProduct;
+$('prevProduct').onclick=()=>stepProduct(-1);
+$('nextProduct').onclick=()=>stepProduct(1);
+productModal.addEventListener('click',e=>{
+  if(e.target===productModal)closeProduct();
+});
+(function swipeProduct(){
+  const area=productModal.querySelector('.modal-scroll');
+  let sx=0,sy=0;
+  area.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  area.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6)stepProduct(dx<0?1:-1);
+  },{passive:true});
+})();
+function openFromHash(){
+  const m=/^#produk-(\d+)$/.exec(location.hash);
+  if(m&&products.some(p=>p.id===Number(m[1]))&&currentId!==Number(m[1]))showProduct(Number(m[1]));
+}
+window.addEventListener('hashchange',openFromHash);
+
+/* --- checkout --- */
+const checkoutFields={
+  name:{el:$('custName'),check:v=>v.trim().length>=2?'':'Isi nama penerima.'},
+  phone:{el:$('custPhone'),check:v=>/^(\+62|62|0)8\d{7,12}$/.test(v.replace(/[\s\-().]/g,''))?'':'Nomor WhatsApp belum valid. Contoh: 08123456789.'},
+  address:{el:$('custAddress'),check:v=>v.trim().length>=10?'':'Isi alamat lengkap: jalan, kota, dan kode pos.'}
+};
+function setError(input,msg){
+  const old=$('err-'+input.id);
+  if(old)old.remove();
+  if(!msg){
+    input.removeAttribute('aria-invalid');
+    input.removeAttribute('aria-describedby');
+    return;
+  }
+  const e=document.createElement('small');
+  e.className='err';
+  e.id='err-'+input.id;
+  e.textContent=msg;
+  input.setAttribute('aria-invalid','true');
+  input.setAttribute('aria-describedby',e.id);
+  input.insertAdjacentElement('afterend',e);
+}
+Object.values(checkoutFields).forEach(f=>{
+  f.el.addEventListener('input',()=>{if(f.el.getAttribute('aria-invalid'))setError(f.el,f.check(f.el.value))});
+  f.el.addEventListener('blur',()=>{if(f.el.value.trim())setError(f.el,f.check(f.el.value))});
+});
+
+function openCheckout(){
+  if(!cart.length)return;
+  rememberFocus();
+  drawerOverlay.classList.remove('show');
+  Object.values(checkoutFields).forEach(f=>setError(f.el,''));
+  $('checkoutItems').innerHTML=cart.map(x=>{
+    const p=products.find(z=>z.id===x.id);
+    return p?`<div class="line"><span>${p.name} × ${x.qty}</span><span>${money(p.price*x.qty)}</span></div>`:'';
+  }).join('');
+  $('checkoutTotal').textContent=money(cartTotal());
+  $('checkoutContent').style.display='block';
+  $('successContent').style.display='none';
+  checkoutModal.classList.add('show');
+  checkoutModal.querySelector('.modal-scroll').scrollTop=0;
+  syncLock();
+  $('closeCheckout').focus({preventScroll:true});
+}
+function closeCheckout(){
+  checkoutModal.classList.remove('show');
+  $('checkoutContent').style.display='block';
+  $('successContent').style.display='none';
+  syncLock();
+  restoreFocus();
+}
+$('checkoutBtn').onclick=openCheckout;
+$('closeCheckout').onclick=closeCheckout;
+checkoutModal.addEventListener('click',e=>{
+  if(e.target===checkoutModal)closeCheckout();
+});
+
+document.querySelectorAll('input[name="pay"]').forEach(r=>{
+  r.onchange=()=>{
+    $('payInfo').textContent=r.value==='QRIS'
+      ? 'QRIS dipilih. Setelah pesanan dibuat, admin akan mengirimkan kode QRIS dan total pembayaran melalui WhatsApp.'
+      : 'Transfer bank dipilih. Detail rekening dan total pembayaran akan dikirim admin setelah pesanan diterima.';
+  };
+});
+
+$('placeOrder').onclick=()=>{
+  let firstBad=null;
+  Object.values(checkoutFields).forEach(f=>{
+    const msg=f.check(f.el.value);
+    setError(f.el,msg);
+    if(msg&&!firstBad)firstBad=f.el;
+  });
+  if(firstBad){
+    const box=checkoutModal.querySelector('.modal-box');
+    box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');
+    firstBad.focus();
+    return;
+  }
+  const name=$('custName').value.trim();
+  const phone=$('custPhone').value.trim();
+  const address=$('custAddress').value.trim();
+  const pay=document.querySelector('input[name="pay"]:checked').value;
+  const lines=cart.map(x=>{
+    const p=products.find(z=>z.id===x.id);
+    return `• ${p.name} x${x.qty} — ${money(p.price*x.qty)}`;
+  }).join('\n');
+  const msg=`Halo Kirito's! Saya ingin memesan:\n${lines}\nTotal sementara: ${money(cartTotal())}\nNama: ${name}\nWhatsApp: ${phone}\nAlamat: ${address}\nPembayaran: ${pay}\nCatatan: ${$('custNote').value||'-'}`;
+
+  $('checkoutContent').style.display='none';
+  const success=$('successContent');
+  success.style.display='block';
+  success.innerHTML=`
+    <div class="mono">Order request prepared</div>
+    <h2>Thank you, ${esc(name.split(' ')[0])}.</h2>
+    <p>Pesananmu sudah disiapkan. Kirim detail pesanan ke admin melalui WhatsApp untuk konfirmasi stok dan pembayaran ${pay}.</p>
+    <button class="wide" id="sendWhatsApp" type="button">SEND ORDER VIA WHATSAPP ↗</button>
+    <button class="ghost" id="copyOrder" type="button">COPY ORDER SUMMARY</button>
+    <p class="small">Pembayaran belum dilakukan. Pesanan menunggu konfirmasi admin.</p>`;
+  checkoutModal.querySelector('.modal-scroll').scrollTop=0;
+  $('sendWhatsApp').onclick=()=>{
+    const admin=localStorage.getItem('kiritos-admin-phone')||'6281234567890';
+    window.open('https://wa.me/'+admin+'?text='+encodeURIComponent(msg),'_blank');
+  };
+  $('copyOrder').onclick=async()=>{
+    const ok=await copyText(msg);
+    toast(ok?'Ringkasan pesanan disalin':'Ringkasan tidak bisa disalin otomatis');
+  };
+  $('sendWhatsApp').focus({preventScroll:true});
+  cart=[];
+  saveCart();
+};
+
+/* --- mobile navigation --- */
+function openMenu(){
+  closeCart();
+  rememberFocus();
+  navlinks.classList.add('open');
+  menuBackdrop.classList.add('show');
+  menuBtn.setAttribute('aria-expanded','true');
+  syncLock();
+  $('closeMenu').focus({preventScroll:true});
+}
+function closeMenu(){
+  const wasOpen=navlinks.classList.contains('open');
+  navlinks.classList.remove('open');
+  menuBackdrop.classList.remove('show');
+  menuBtn.setAttribute('aria-expanded','false');
+  syncLock();
+  if(wasOpen)restoreFocus();
+}
+menuBtn.onclick=()=>{navlinks.classList.contains('open')?closeMenu():openMenu()};
+$('closeMenu').onclick=closeMenu;
+menuBackdrop.onclick=closeMenu;
+navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+
+/* --- search entry points --- */
+function jumpToSearch(){
+  closeMenu();
+  const shop=$('shop');
+  if(shop)shop.scrollIntoView({behavior:reduceMotion?'auto':'smooth'});
+  setTimeout(()=>{$('search').focus({preventScroll:true})},reduceMotion?0:420);
+}
+$('searchJump').onclick=jumpToSearch;
+$('menuSearch').onclick=jumpToSearch;
+
+/* --- footer WhatsApp --- */
+$('footerWhatsApp').onclick=()=>{
+  const admin=localStorage.getItem('kiritos-admin-phone')||'6281234567890';
+  window.open('https://wa.me/'+admin,'_blank','noopener');
+};
+
+/* --- hero product parallax (fine pointers only, disabled for reduced motion) --- */
+(function heroParallax(){
+  const stage=$('heroVisual');
+  const layer=$('heroParallax');
+  if(!stage||!layer)return;
+  const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)');
+  if(!finePointer.matches||reduceMotion)return;
+  const MAX_X=12,MAX_Y=9;
+  stage.addEventListener('pointermove',e=>{
+    const r=stage.getBoundingClientRect();
+    const x=((e.clientX-r.left)/r.width-.5)*2;
+    const y=((e.clientY-r.top)/r.height-.5)*2;
+    layer.style.transform=`translate3d(${(x*MAX_X).toFixed(1)}px,${(y*MAX_Y).toFixed(1)}px,0)`;
+  });
+  stage.addEventListener('pointerleave',()=>{layer.style.transform=''});
+})();
+
+/* --- scroll: progress bar, header shadow, back to top --- */
+(function scrollUI(){
+  const header=$('siteHeader'),progress=$('progress'),toTop=$('toTop');
+  let ticking=false;
+  function update(){
+    const y=window.scrollY;
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    progress.style.transform=`scaleX(${max>0?Math.min(1,y/max):0})`;
+    header.classList.toggle('scrolled',y>8);
+    toTop.classList.toggle('show',y>900);
+    ticking=false;
+  }
+  window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+  window.addEventListener('resize',update);
+  toTop.onclick=()=>window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'});
+  update();
+})();
+
+/* --- highlight the nav link of the section in view --- */
+(function scrollSpy(){
+  if(!('IntersectionObserver' in window))return;
+  const links=new Map();
+  navlinks.querySelectorAll('a[href^="#"]').forEach(a=>links.set(a.getAttribute('href').slice(1),a));
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{
+      const a=links.get(en.target.id);
+      if(!a)return;
+      a.classList.toggle('active',en.isIntersecting);
+      if(en.isIntersecting)a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  links.forEach((_,id)=>{const s=$(id);if(s)io.observe(s)});
+})();
+
+/* --- keyboard --- */
+grid.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const card=e.target.closest('.product');
+  if(!card||e.target.closest('button'))return;
+  e.preventDefault();
+  showProduct(Number(card.dataset.id));
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(checkoutModal.classList.contains('show')){closeCheckout();return}
+    if(productModal.classList.contains('show')){closeProduct();return}
+    if(drawerOverlay.classList.contains('show')){closeCart();return}
+    if(navlinks.classList.contains('open')){closeMenu();return}
+    return;
+  }
+  const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement&&document.activeElement.tagName);
+  if(e.key==='/'&&!typing&&!anyLayerOpen()&&!e.metaKey&&!e.ctrlKey&&!e.altKey){
+    e.preventDefault();
+    jumpToSearch();
+    return;
+  }
+  if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&productModal.classList.contains('show')&&!checkoutModal.classList.contains('show')&&!typing){
+    stepProduct(e.key==='ArrowRight'?1:-1);
+    return;
+  }
+  if(e.key==='Tab'){
+    const layer=activeLayer();
+    if(!layer)return;
+    const f=[...layer.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])')]
+      .filter(el=>el.getClientRects().length>0);
+    if(!f.length)return;
+    const first=f[0],last=f[f.length-1];
+    if(!layer.contains(document.activeElement)){e.preventDefault();first.focus();return}
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  }
+});
+
+/* --- reveal on scroll --- */
+function observeReveal(){
+  const elements=document.querySelectorAll('.reveal:not(.visible)');
+  if(!('IntersectionObserver' in window)){
+    elements.forEach(el=>el.classList.add('visible'));
+    return;
+  }
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  },{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+  elements.forEach(el=>io.observe(el));
+}
+
+renderProducts();
+renderCart();
+observeReveal();
+openFromHash();
+
+</script>
+</body>
+</html>
